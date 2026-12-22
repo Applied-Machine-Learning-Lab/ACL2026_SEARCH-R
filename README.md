@@ -1,8 +1,24 @@
-# SEARCH-R
+<h1 align="center">🧭 SEARCH-R</h1>
 
-**Structured Entity-Aware Retrieval with Chain-of-Reasoning Navigator for Multi-hop Question Answering**
+<p align="center">
+  <strong>Structured Entity-Aware Retrieval with Chain-of-Reasoning Navigator<br>
+  for Multi-hop Question Answering</strong>
+</p>
 
-[Paper on arXiv](https://arxiv.org/abs/2604.24515) · [Inference](#inference) · [Training](#training) · [Citation](#citation)
+<p align="center">
+  Yuqing Fu*, Yimin Deng*, Wanyu Wang, Yuhao Wang, Yejing Wang, Hongshi Liu,<br>
+  Yiqi Wang, Xiao Han, Maolin Wang, Guoshuai Zhao, Yi Chang, Xiangyu Zhao
+</p>
+
+<p align="center"><sub>* Equal contribution</sub></p>
+
+<p align="center">
+  <a href="https://arxiv.org/abs/2604.24515"><strong>📄 Paper</strong></a> ·
+  <a href="#inference"><strong>🚀 Inference</strong></a> ·
+  <a href="#training"><strong>Training</strong></a> ·
+  <a href="https://github.com/Applied-Machine-Learning-Lab/ACL2026_SEARCH-R/tree/main/data"><strong>Datasets</strong></a> ·
+  <a href="#citation"><strong>Citation</strong></a>
+</p>
 
 SEARCH-R decomposes multi-hop questions into subquestions and uses **dependency parse trees to measure entity importance** within each document. The retrieval method proposed in the paper identifies named entities and builds a dependency tree for each sentence. For each word in an entity, it counts all direct and indirect descendants in the tree. The largest count among the entity’s words gives its score for that sentence. Summing these scores across sentences yields the entity’s importance in the document.
 
