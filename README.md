@@ -16,7 +16,7 @@
   <a href="https://arxiv.org/abs/2604.24515"><strong>📄 Paper</strong></a> ·
   <a href="#inference"><strong>🚀 Inference</strong></a> ·
   <a href="#training"><strong>Training</strong></a> ·
-  <a href="https://github.com/Applied-Machine-Learning-Lab/ACL2026_SEARCH-R/tree/main/data"><strong>Datasets</strong></a> ·
+  <a href="#datasets"><strong>Datasets</strong></a> ·
   <a href="#citation"><strong>Citation</strong></a>
 </p>
 
@@ -26,7 +26,7 @@ SEARCH-R ranks the document’s entities by decreasing importance. The **documen
 
 ![SEARCH-R overview showing decomposer training, information retrieval and answer generation](assets/overview.png)
 
-This repository contains the training and inference code. Prepare the data and model weights separately. For inference with an existing PPO checkpoint, skip training.
+This repository contains the training and inference code. The datasets are included. Model weights must be supplied separately. For inference with an existing PPO checkpoint, skip training.
 
 ## Setup
 
@@ -46,8 +46,34 @@ python -m pip install "flash-attn>=2,<3" --no-build-isolation
 The scripts load Llama 3.1, DeBERTa, Flair and MiniLM from local files or model repositories. Arrange access to the base model before training. Run the commands below from the repository root and set `DATA_ROOT` to the directory containing your `data/` folder.
 
 ```bash
-export DATA_ROOT=/path/to/search-r-assets
+export DATA_ROOT="$PWD"
 ```
+
+## Datasets
+
+The [data directory](https://github.com/Applied-Machine-Learning-Lab/ACL2026_SEARCH-R/tree/main/data) contains three training files and three evaluation files. Adjust the model paths if your checkpoints are stored elsewhere.
+
+### Training data
+
+The paper describes generating two different sequences of subquestions for each question. Each sequence leads to a final answer. Comparing that answer with the reference identifies reasoning paths to retain for supervised fine-tuning (SFT).
+
+| File | Records | Use |
+| --- | ---: | --- |
+| [`qualified_data_big.json`](https://github.com/Applied-Machine-Learning-Lab/ACL2026_SEARCH-R/blob/main/data/qualified_data_big.json) | 505 | Default SFT examples for `fine_tuning.py` |
+| [`qualified_data.json`](https://github.com/Applied-Machine-Learning-Lab/ACL2026_SEARCH-R/blob/main/data/qualified_data.json) | 117 | Smaller SFT dataset, selectable with `--data` |
+| [`generate_data_for_rl.json`](https://github.com/Applied-Machine-Learning-Lab/ACL2026_SEARCH-R/blob/main/data/generate_data_for_rl.json) | 3,998 | Paired reasoning paths for reward modeling and PPO |
+
+Each JSON file contains an array. In `generate_data_for_rl.json`, adjacent records form **1,999 pairs**. Each pair contains the same question and two distinct decompositions. Keep the original order. The training scripts use the first 1,500 records for reward model training and validation and the remaining 2,498 for PPO.
+
+### Evaluation data
+
+Each JSONL file contains one question per line, with its context and reference answers. The three files contain **600 questions** in total.
+
+| File | Questions | Benchmark |
+| --- | ---: | --- |
+| [`musique.jsonl`](https://github.com/Applied-Machine-Learning-Lab/ACL2026_SEARCH-R/blob/main/data/musique.jsonl) | 200 | MuSiQue |
+| [`hotpotqa.jsonl`](https://github.com/Applied-Machine-Learning-Lab/ACL2026_SEARCH-R/blob/main/data/hotpotqa.jsonl) | 200 | HotpotQA |
+| [`2wikimqa.jsonl`](https://github.com/Applied-Machine-Learning-Lab/ACL2026_SEARCH-R/blob/main/data/2wikimqa.jsonl) | 200 | 2WikiMultiHopQA |
 
 ## Inference
 
