@@ -1,0 +1,54 @@
+# Datasets, training and inference artifacts
+data/
+output/
+outputs/
+results/
+logs/
+runs/
+wandb/
+*.log
+*.jsonl
+qualified_data*.json
+generate_data_for_rl*.json
+checkpoint-*/
+checkpoints/
+decomposition_model*/
+trained_reward_model/
+meta-llama/
+flair/
+flair_/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+
+# Keep the two release directories available for data and final PPO weights.
+!/data/
+!/data/**
+!/decomposition_model_ppo/
+/decomposition_model_ppo/*
+!/decomposition_model_ppo/final_ppo/
+!/decomposition_model_ppo/final_ppo/**
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+
+# Python and local tools
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.cache/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
